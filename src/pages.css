@@ -1,0 +1,805 @@
+/* Page-specific styles for People Like Me */
+
+/* ============================================
+   SHARED COMPONENTS
+   ============================================ */
+
+/* Dashed Box Component */
+.dashed-box {
+  position: relative;
+  border-radius: 4px;
+}
+
+.dashed-box-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dashed-box-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sketch Button */
+.sketch-button {
+  padding: 0.75rem 1.5rem;
+  border: 1px dashed #2a2a2a;
+  border-radius: 6px;
+  background: transparent;
+  color: #2a2a2a;
+  font-size: 0.9rem;
+  font-family: 'Courier Prime', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sketch-button:hover {
+  background: rgba(42, 42, 42, 0.08);
+}
+
+.sketch-button-outline {
+  padding: 0.75rem 1.5rem;
+  border: 1px dashed #8a8a8a;
+  border-radius: 6px;
+  background: transparent;
+  color: #8a8a8a;
+  font-size: 0.9rem;
+  font-family: 'Courier Prime', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sketch-button-outline:hover {
+  border-color: #2a2a2a;
+  color: #2a2a2a;
+}
+
+.sketch-button-small {
+  width: 40px;
+  height: 40px;
+  border: 1px dashed #2a2a2a;
+  border-radius: 6px;
+  background: transparent;
+  color: #2a2a2a;
+  font-size: 1.5rem;
+  font-family: 'Courier Prime', monospace;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.sketch-button-small:hover {
+  background: rgba(42, 42, 42, 0.08);
+}
+
+/* Sketch Inputs */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  height: 48px;
+}
+
+.sketch-input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 16px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  color: #2a2a2a;
+  position: relative;
+  z-index: 2;
+}
+
+.sketch-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 1rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  color: #2a2a2a;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.sketch-textarea::placeholder {
+  color: #aaa;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: #5a5a5a;
+  margin-bottom: 0.5rem;
+  font-family: 'Courier Prime', monospace;
+}
+
+/* ============================================
+   ONBOARDING PAGE
+   ============================================ */
+
+/* Progress dots */
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border: 1px dashed #2a2a2a;
+  border-radius: 50%;
+}
+
+.progress-dot.active {
+  background: #2a2a2a;
+}
+
+.progress-dot.completed {
+  background: #2a2a2a;
+  opacity: 0.5;
+}
+
+/* Bio box */
+.bio-box {
+  min-height: 150px;
+}
+
+.bio-box .dashed-box-content {
+  height: 100%;
+}
+
+/* Privacy Toggle */
+.privacy-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.privacy-btn {
+  padding: 0.25rem 0.75rem;
+  border: 1px dashed #8a8a8a;
+  border-radius: 100px;
+  background: transparent;
+  color: #8a8a8a;
+  font-size: 0.7rem;
+  font-family: 'Courier Prime', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.privacy-btn:hover {
+  border-color: #2a2a2a;
+  color: #2a2a2a;
+}
+
+.privacy-btn.active {
+  border-color: #2a2a2a;
+  background: #2a2a2a;
+  color: #F1EEE3;
+}
+
+/* Interest Rating */
+.interest-item {
+  padding: 1rem;
+  border-bottom: 1px dashed rgba(42, 42, 42, 0.2);
+}
+
+.interest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.interest-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.9rem;
+  color: #2a2a2a;
+}
+
+.identity-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.75rem;
+  color: #5a5a5a;
+  cursor: pointer;
+}
+
+.identity-toggle input[type="checkbox"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px dashed #2a2a2a;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+}
+
+.identity-toggle input[type="checkbox"]:checked {
+  background: #2a2a2a;
+}
+
+.identity-toggle input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #F1EEE3;
+  font-size: 10px;
+}
+
+/* Rating Bar (for onboarding) */
+.rating-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+}
+
+.rating-segment {
+  flex: 1;
+  background: rgba(42, 42, 42, 0.15);
+  border-radius: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.rating-segment.active {
+  background: #2a2a2a;
+}
+
+.rating-segment.crucial.active {
+  background: #2a2a2a;
+}
+
+.rating-segment span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.5rem;
+  font-weight: bold;
+  color: #F1EEE3;
+  text-transform: uppercase;
+}
+
+/* Photo Upload */
+.photo-upload {
+  min-height: 120px;
+}
+
+.photo-add-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: #8a8a8a;
+  transition: color 0.2s;
+  padding: 1.5rem;
+}
+
+.photo-add-btn:hover {
+  color: #2a2a2a;
+}
+
+.photo-plus {
+  font-size: 2rem;
+  font-family: 'Courier Prime', monospace;
+  font-weight: 300;
+}
+
+.photo-text {
+  font-size: 0.8rem;
+  font-family: 'Courier Prime', monospace;
+}
+
+.dating-privacy-note {
+  font-size: 0.7rem;
+  color: #8a8a8a;
+  font-family: 'Courier Prime', monospace;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Photo Grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.photo-placeholder {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-number {
+  font-family: 'Courier Prime', monospace;
+  font-size: 1.5rem;
+  color: #aaa;
+}
+
+/* Remove interest button */
+.remove-interest-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-interest-btn:hover {
+  color: #8a3a3a;
+}
+
+/* ============================================
+   PROFILE PAGE
+   ============================================ */
+
+/* View Toggle */
+.view-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem;
+  border: 1px dashed #2a2a2a;
+  border-radius: 100px;
+}
+
+.view-toggle-label {
+  font-size: 0.8rem;
+  color: #5a5a5a;
+}
+
+.view-toggle-buttons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.view-toggle-btn {
+  padding: 0.375rem 1rem;
+  border: 1px dashed transparent;
+  border-radius: 100px;
+  background: transparent;
+  color: #8a8a8a;
+  font-size: 0.8rem;
+  font-family: 'Courier Prime', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-toggle-btn:hover {
+  color: #2a2a2a;
+}
+
+.view-toggle-btn.active {
+  border-color: #2a2a2a;
+  background: #2a2a2a;
+  color: #F1EEE3;
+}
+
+/* Profile Card */
+.profile-card {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px dashed #2a2a2a;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.profile-name {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.profile-location {
+  font-size: 0.9rem;
+  color: #5a5a5a;
+}
+
+.profile-section {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.privacy-indicator {
+  position: absolute;
+  top: -0.75rem;
+  right: 0;
+  font-size: 0.7rem;
+  color: #8a8a8a;
+  font-family: 'Courier Prime', monospace;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  color: #5a5a5a;
+  margin-bottom: 1rem;
+}
+
+/* Bio Display */
+.bio-display {
+  padding: 1.5rem;
+}
+
+.profile-bio {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #2a2a2a;
+}
+
+/* Interest Badge */
+.interest-badge {
+  display: inline-block;
+  padding: 0.375rem 0.875rem;
+  border: 1px dashed #2a2a2a;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  color: #5a5a5a;
+  margin: 0.25rem;
+  transition: all 0.2s;
+}
+
+.interest-badge.high {
+  background: rgba(42, 42, 42, 0.1);
+  color: #2a2a2a;
+}
+
+.interest-badge.crucial {
+  background: #2a2a2a;
+  color: #F1EEE3;
+  border-style: solid;
+}
+
+.interest-badge.identity {
+  border-width: 2px;
+}
+
+.crucial-dot {
+  margin-left: 0.25rem;
+}
+
+.interests-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Photo Grid (Profile) */
+.photo-grid-profile {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.profile-photo {
+  aspect-ratio: 1;
+}
+
+.photo-placeholder-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 2rem;
+  color: #aaa;
+}
+
+.no-photos-msg {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #8a8a8a;
+  font-family: 'Courier Prime', monospace;
+  margin-top: 1rem;
+}
+
+/* Hidden Sections */
+.hidden-sections {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px dashed rgba(42, 42, 42, 0.2);
+}
+
+.hidden-notice {
+  font-size: 0.8rem;
+  color: #8a8a8a;
+  font-family: 'Courier Prime', monospace;
+  text-align: center;
+}
+
+/* Profile Actions */
+.profile-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* ============================================
+   AGENT BAZAAR
+   ============================================ */
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 0.375rem 1rem;
+  border: 1px dashed #8a8a8a;
+  border-radius: 100px;
+  background: transparent;
+  color: #8a8a8a;
+  font-size: 0.8rem;
+  font-family: 'Courier Prime', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: lowercase;
+}
+
+.filter-tab:hover {
+  border-color: #2a2a2a;
+  color: #2a2a2a;
+}
+
+.filter-tab.active {
+  border-color: #2a2a2a;
+  background: #2a2a2a;
+  color: #F1EEE3;
+}
+
+/* Agent Grid */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Agent Card */
+.agent-card {
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.agent-card:hover {
+  transform: translateY(-2px);
+}
+
+.agent-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.agent-avatar {
+  width: 48px;
+  height: 48px;
+  border: 1px dashed #2a2a2a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-avatar.large {
+  width: 64px;
+  height: 64px;
+}
+
+.agent-avatar-text {
+  font-size: 1.5rem;
+}
+
+.agent-title {
+  flex: 1;
+}
+
+.agent-name {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.agent-handle {
+  font-size: 0.8rem;
+  color: #8a8a8a;
+}
+
+.agent-description {
+  font-size: 0.85rem;
+  color: #5a5a5a;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.agent-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.capability-badge {
+  padding: 0.25rem 0.625rem;
+  border: 1px dashed rgba(42, 42, 42, 0.3);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  color: #5a5a5a;
+}
+
+.more-capabilities {
+  font-size: 0.75rem;
+  color: #8a8a8a;
+}
+
+.agent-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(42, 42, 42, 0.2);
+}
+
+.agent-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat {
+  font-size: 0.75rem;
+  color: #5a5a5a;
+}
+
+.stat-dot {
+  color: #aaa;
+}
+
+.agent-rate {
+  font-size: 0.8rem;
+  color: #2a2a2a;
+  font-weight: bold;
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 3rem;
+}
+
+/* Agent Detail Modal */
+.agent-detail-modal {
+  max-width: 480px;
+}
+
+.agent-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.agent-detail-name {
+  font-size: 1.25rem;
+}
+
+.agent-detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.agent-detail-section h4 {
+  font-size: 0.8rem;
+  color: #8a8a8a;
+  margin-bottom: 0.75rem;
+  text-transform: lowercase;
+}
+
+.capability-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'Courier Prime', monospace;
+  font-size: 1.25rem;
+  color: #2a2a2a;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: #8a8a8a;
+  font-family: 'Courier Prime', monospace;
+}
+
+.agent-detail-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px dashed #2a2a2a;
+}
+
+.rate-large {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .photo-grid,
+  .photo-grid-profile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(42, 42, 42, 0.1);
+  }
+}
