@@ -104,23 +104,12 @@ Issued At: ${issuedAt}`
         throw new Error(`Message signing failed: ${signErr.message || 'User rejected or timeout'}`)
       }
 
-      // Send message and signature to backend
-      const messageData = {
-        domain,
-        address,
-        statement: 'Sign this message to authenticate with People Like Me.',
-        uri,
-        version: '1',
-        chain_id: chainId,
-        nonce,
-        issued_at: issuedAt
-      }
-
-      // Verify signature - backend expects { message, signature }
+      // Send the actual message string that was signed (not JSON)
+      // The backend needs the exact string to verify the signature
       console.log('[SIWE] Verifying signature with backend...')
       let result
       try {
-        result = await api.verifySiwe(messageData, signature)
+        result = await api.verifySiwe(message, signature)
         console.log('[SIWE] Verification successful:', { is_new_user: result.is_new_user, has_token: !!result.token })
       } catch (verifyErr) {
         console.error('[SIWE] Verification failed:', verifyErr)
