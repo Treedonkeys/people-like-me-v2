@@ -4,9 +4,37 @@ import { api } from '../services/api'
 
 export default function SignIn() {
   const navigate = useNavigate()
+  const [authMethod, setAuthMethod] = useState('email') // 'email', 'siwe', 'google'
   const [isConnecting, setIsConnecting] = useState(false)
   const [error, setError] = useState(null)
   const [debugInfo, setDebugInfo] = useState(null)
+  
+  // Email form state
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+
+  const handleEmailSignIn = async (e) => {
+    e.preventDefault()
+    setIsConnecting(true)
+    setError(null)
+    
+    try {
+      console.log('[AUTH] Attempting email login...')
+      const result = await api.loginEmail(email, password)
+      console.log('[AUTH] Login successful:', { has_token: !!result.token, is_new_user: result.is_new_user })
+      
+      if (result.token) {
+        localStorage.setItem('token', result.token)
+        localStorage.setItem('plm_profile_id', result.profile_id)
+        navigate(result.is_new_user ? '/onboarding' : '/')
+      }
+    } catch (err) {
+      console.error('[AUTH] Email login failed:', err)
+      setError(err.message || 'Login failed. Please check your credentials.')
+    } finally {
+      setIsConnecting(false)
+    }
+  }
 
   const handleEthereumSignIn = async () => {
     setIsConnecting(true)
@@ -162,36 +190,87 @@ Issued At: ${issuedAt}`
         Sign In
       </h1>
       
-      <div className="w-full max-w-[400px] space-y-4">
-        <button 
-          onClick={handleEthereumSignIn}
-          disabled={isConnecting}
-          className="w-full p-4 border border-dashed border-[#2a2a2a] bg-[#2a2a2a] text-[#F1EEE3] hover:bg-[#3a3a3a] transition-colors disabled:opacity-50"
-          style={{ fontFamily: 'Courier Prime, monospace' }}
-        >
-          {isConnecting ? 'Connecting to MetaMask... Check for popup!' : 'Sign In With Ethereum'}
-        </button>
-        
-        <div className="text-center text-[#5a5a5a] text-sm" style={{ fontFamily: 'Courier Prime, monospace' }}>
-          or
+      {/* Auth Method Tabs */}
+      <div className="w-full max-w-[400px] mb-6">
+        <div className="flex border-b border-[#2a2a2a]">
+          <button
+            onClick={() => setAuthMethod('email')}
+            className={`flex-1 py-2 text-sm ${authMethod === 'email' ? 'border-b-2 border-[#2a2a2a] font-bold' : 'text-[#5a5a5a]'}`}
+            style={{ fontFamily: 'Courier Prime, monospace' }}
+          >
+            Email
+          </button>
+          <button
+            onClick={() => setAuthMethod('siwe')}
+            className={`flex-1 py-2 text-sm ${authMethod === 'siwe' ? 'border-b-2 border-[#2a2a2a] font-bold' : 'text-[#5a5a5a]'}`}
+            style={{ fontFamily: 'Courier Prime, monospace' }}
+          >
+            Ethereum (Beta)
+          </button>
         </div>
-        
-        <button 
-          onClick={() => setError('Email sign-in coming soon!')}
-          className="w-full p-4 border border-dashed border-[#2a2a2a] hover:bg-[#2a2a2a] hover:text-[#F1EEE3] transition-colors"
-          style={{ fontFamily: 'Courier Prime, monospace' }}
-        >
-          Sign In With Email
-        </button>
-        
-        <button 
-          onClick={() => setError('Google sign-in coming soon!')}
-          className="w-full p-4 border border-dashed border-[#2a2a2a] hover:bg-[#2a2a2a] hover:text-[#F1EEE3] transition-colors"
-          style={{ fontFamily: 'Courier Prime, monospace' }}
-        >
-          Sign In With Google
-        </button>
       </div>
+
+      {/* Email Form */}
+      {authMethod === 'email' && (
+        <form onSubmit={handleEmailSignIn} className="w-full max-w-[400px] space-y-4">
+          <div>
+            <label className="block text-sm mb-1 text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+              Email
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full p-3 border border-dashed border-[#2a2a2a] bg-transparent"
+              style={{ fontFamily: 'Courier Prime, monospace' }}
+              placeholder="you@example.com"
+            />
+          </div>
+          <div>
+            <label className="block text-sm mb-1 text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+              Password
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full p-3 border border-dashed border-[#2a2a2a] bg-transparent"
+              style={{ fontFamily: 'Courier Prime, monospace' }}
+              placeholder="••••••••"
+            />
+          </div>
+          <button 
+            type="submit"
+            disabled={isConnecting}
+            className="w-full p-4 border border-dashed border-[#2a2a2a] bg-[#2a2a2a] text-[#F1EEE3] hover:bg-[#3a3a3a] transition-colors disabled:opacity-50"
+            style={{ fontFamily: 'Courier Prime, monospace' }}
+          >
+            {isConnecting ? 'Signing in...' : 'Sign In'}
+          </button>
+        </form>
+      )}
+
+      {/* SIWE Form */}
+      {authMethod === 'siwe' && (
+        <div className="w-full max-w-[400px] space-y-4">
+          <p className="text-sm text-[#5a5a5a] text-center" style={{ fontFamily: 'Courier Prime, monospace' }}>
+            Sign in with your Ethereum wallet (experimental)
+          </p>
+          <button 
+            onClick={handleEthereumSignIn}
+            disabled={isConnecting}
+            className="w-full p-4 border border-dashed border-[#2a2a2a] bg-[#2a2a2a] text-[#F1EEE3] hover:bg-[#3a3a3a] transition-colors disabled:opacity-50"
+            style={{ fontFamily: 'Courier Prime, monospace' }}
+          >
+            {isConnecting ? 'Connecting to MetaMask...' : 'Connect MetaMask'}
+          </button>
+          <p className="text-xs text-[#8a3a3a] text-center" style={{ fontFamily: 'Courier Prime, monospace' }}>
+            Note: SIWE is currently experimental and may not work reliably.
+          </p>
+        </div>
+      )}
       
       {error && (
         <div className="mt-4 p-4 border border-dashed border-[#8a3a3a] text-[#8a3a3a] text-sm" style={{ fontFamily: 'Courier Prime, monospace' }}>
