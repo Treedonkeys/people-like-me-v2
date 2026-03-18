@@ -5,12 +5,27 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 async function fetchWithError(url, options = {}) {
   let response
   try {
+    // Get auth token from localStorage
+    const token = localStorage.getItem('plm_token');
+    const profileId = localStorage.getItem('plm_profile_id');
+    const headers = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+    
+    // Add auth token if available
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+    
+    // Add profile ID header if available
+    if (profileId) {
+      headers['X-Profile-Id'] = profileId;
+    }
+    
     response = await fetch(`${API_URL}${url}`, {
       ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
+      headers,
     })
   } catch (networkError) {
     // Network errors (connection refused, CORS, etc.)
@@ -257,11 +272,27 @@ export const api = {
     `/conversations/messages/batch-read?conversation_id=${conversationId}&current_profile_id=${profileId}`,
     { method: 'POST' }
   ),
+  
+  // Generic GET
+  get: (url) => fetchWithError(url, { method: 'GET' }),
+  
+  // Matches
+  getPendingMatches: () => fetchWithError('/matches/pending'),
+  requestMatch: (targetId, profileId) => fetchWithError(`/matches/request?target_id=${targetId}&requester_id=${profileId}`, { method: 'POST' }),
+  respondToMatch: (matchId, action, profileId) => fetchWithError(`/matches/${matchId}/respond?action=${action}&responder_id=${profileId}`, { method: 'POST' }),
+  getMatches: (profileId) => fetchWithError(`/matches?profile_id=${profileId}`),
 }
 
 // Simple store for auth (replace with proper auth later)
 export const authStore = {
   getProfileId: () => localStorage.getItem('plm_profile_id'),
   setProfileId: (id) => localStorage.setItem('plm_profile_id', id),
-  clear: () => localStorage.removeItem('plm_profile_id'),
+  getToken: () => localStorage.getItem('plm_token'),
+  setToken: (token) => localStorage.setItem('plm_token', token),
+  clear: () => {
+    localStorage.removeItem('plm_profile_id');
+    localStorage.removeItem('plm_token');
+  },
+  getToken: () => localStorage.getItem('plm_token'),
+  setToken: (token) => localStorage.setItem('plm_token', token),
 }

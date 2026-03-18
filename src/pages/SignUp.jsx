@@ -27,7 +27,7 @@ export default function SignUp() {
         // Auto-login after registration
         const loginResult = await api.loginEmail(email, password)
         if (loginResult.token) {
-          localStorage.setItem('token', loginResult.token)
+          localStorage.setItem('plm_token', loginResult.token)
           localStorage.setItem('plm_profile_id', loginResult.profile_id)
           navigate('/onboarding')
         }
@@ -100,7 +100,8 @@ Issued At: ${issuedAt}`
       const { token, profile, is_new_user } = result
       
       // Store token and profile
-      localStorage.setItem('token', token)
+      localStorage.setItem('plm_token', token)
+      localStorage.setItem('plm_profile_id', profile.id)
       localStorage.setItem('profile', JSON.stringify(profile))
       if (profile && profile.id) {
         localStorage.setItem('plm_profile_id', profile.id)

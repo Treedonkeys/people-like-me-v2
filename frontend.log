@@ -1,0 +1,714 @@
+
+> people-like-me-v2@1.0.0 dev
+> vite
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+  VITE v5.4.21  ready in 135 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+9:53:05 PM [vite] hmr update /src/App.jsx, /src/index.css
+9:53:26 PM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Groups.jsx, /src/pages/OnboardingV2.jsx, /src/pages/GroupDetail.jsx, /src/pages/Profile.jsx, /src/pages/Chat.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/FindSimilarButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+10:08:57 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:09:53 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:11:05 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:11:22 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:11:33 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:11:52 PM [vite] hmr update /src/App.jsx, /src/index.css
+10:12:38 PM [vite] hmr update /src/App.jsx, /src/index.css
+10:13:29 PM [vite] hmr update /src/App.jsx, /src/index.css
+10:25:26 PM [vite] hmr update /src/App.jsx, /src/index.css
+10:25:33 PM [vite] hmr update /src/index.css
+10:29:48 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:30:12 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+10:38:00 PM [vite] hmr update /src/pages/OnboardingV2.jsx, /src/index.css
+10:38:51 PM [vite] hmr update /src/pages/Profile.jsx, /src/index.css
+7:35:17 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:35:56 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:36:09 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:36:46 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:37:02 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:37:23 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:37:36 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:38:50 AM [vite] hmr update /src/App.jsx, /src/index.css
+7:40:56 AM [vite] hmr update /src/index.css
+7:48:14 AM [vite] hmr update /src/App.jsx
+7:48:20 AM [vite] hmr update /src/App.jsx
+7:56:08 AM [vite] hmr update /src/index.css
+[vite:css] @import must precede all other statements (besides @charset or empty @layer)
+355|  /* ========== DARK THEME LANDING PAGE (prefixed) ========== */
+356|  
+357|  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+   |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+358|  
+359|  .dark-landing {
+7:57:53 AM [vite] hmr update /src/App.jsx
+8:02:18 AM [vite] hmr update /src/index.css
+[vite:css] @import must precede all other statements (besides @charset or empty @layer)
+367|  /* ========== DARK THEME LANDING PAGE (prefixed) ========== */
+368|  
+369|  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+   |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+370|  
+371|  .dark-landing {
+8:02:49 AM [vite] page reload src/main.jsx
+8:02:53 AM [vite] hmr update /src/App.jsx
+8:12:09 AM [vite] hmr update /src/App.jsx
+8:12:09 AM [vite] hmr update /src/index.css
+8:12:09 AM [vite] page reload src/main.jsx
+8:16:44 AM [vite] hmr update /src/App.jsx, /src/index.css
+8:16:45 AM [vite] Internal server error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+  Plugin: vite:react-babel
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx:215:16
+  213|      textTransform: 'uppercase',
+  214|      cursor: 'pointer',
+  215|      fontFamily: "'Courier Prime', monospace',
+     |                  ^
+  216|      transition: 'all 0.2s',
+  217|    },
+      at constructor (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:365:19)
+      at JSXParserMixin.raise (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6599:19)
+      at Object.unterminated (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5664:20)
+      at readStringContents (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5406:16)
+      at JSXParserMixin.readString (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6498:9)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6258:14)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4797:11)
+      at JSXParserMixin.nextToken (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5782:10)
+      at JSXParserMixin.next (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5692:10)
+      at JSXParserMixin.eat (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5696:12)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11949:14)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12426:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12493:17)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11950:83)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12421:16)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseVar (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13384:91)
+      at JSXParserMixin.parseVarStatement (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13230:10)
+      at JSXParserMixin.parseStatementContent (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12851:23)
+      at JSXParserMixin.parseStatementLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12767:17)
+      at JSXParserMixin.parseModuleItem (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12744:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13316:36)
+      at JSXParserMixin.parseBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13309:10)
+8:16:45 AM [vite] Internal server error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+  Plugin: vite:react-babel
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx:215:16
+  213|      textTransform: 'uppercase',
+  214|      cursor: 'pointer',
+  215|      fontFamily: "'Courier Prime', monospace',
+     |                  ^
+  216|      transition: 'all 0.2s',
+  217|    },
+      at constructor (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:365:19)
+      at JSXParserMixin.raise (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6599:19)
+      at Object.unterminated (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5664:20)
+      at readStringContents (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5406:16)
+      at JSXParserMixin.readString (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6498:9)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6258:14)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4797:11)
+      at JSXParserMixin.nextToken (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5782:10)
+      at JSXParserMixin.next (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5692:10)
+      at JSXParserMixin.eat (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5696:12)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11949:14)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12426:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12493:17)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11950:83)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12421:16)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseVar (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13384:91)
+      at JSXParserMixin.parseVarStatement (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13230:10)
+      at JSXParserMixin.parseStatementContent (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12851:23)
+      at JSXParserMixin.parseStatementLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12767:17)
+      at JSXParserMixin.parseModuleItem (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12744:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13316:36)
+      at JSXParserMixin.parseBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13309:10)
+8:16:45 AM [vite] Pre-transform error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+8:16:45 AM [vite] Internal server error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+  Plugin: vite:react-babel
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx:215:16
+  213|      textTransform: 'uppercase',
+  214|      cursor: 'pointer',
+  215|      fontFamily: "'Courier Prime', monospace',
+     |                  ^
+  216|      transition: 'all 0.2s',
+  217|    },
+      at constructor (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:365:19)
+      at JSXParserMixin.raise (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6599:19)
+      at Object.unterminated (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5664:20)
+      at readStringContents (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5406:16)
+      at JSXParserMixin.readString (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6498:9)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6258:14)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4797:11)
+      at JSXParserMixin.nextToken (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5782:10)
+      at JSXParserMixin.next (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5692:10)
+      at JSXParserMixin.eat (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5696:12)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11949:14)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12426:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12493:17)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11950:83)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12421:16)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseVar (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13384:91)
+      at JSXParserMixin.parseVarStatement (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13230:10)
+      at JSXParserMixin.parseStatementContent (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12851:23)
+      at JSXParserMixin.parseStatementLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12767:17)
+      at JSXParserMixin.parseModuleItem (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12744:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13316:36)
+      at JSXParserMixin.parseBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13309:10)
+8:16:45 AM [vite] Internal server error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+  Plugin: vite:react-babel
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx:215:16
+  213|      textTransform: 'uppercase',
+  214|      cursor: 'pointer',
+  215|      fontFamily: "'Courier Prime', monospace',
+     |                  ^
+  216|      transition: 'all 0.2s',
+  217|    },
+      at constructor (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:365:19)
+      at JSXParserMixin.raise (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6599:19)
+      at Object.unterminated (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5664:20)
+      at readStringContents (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5406:16)
+      at JSXParserMixin.readString (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6498:9)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6258:14)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4797:11)
+      at JSXParserMixin.nextToken (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5782:10)
+      at JSXParserMixin.next (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5692:10)
+      at JSXParserMixin.eat (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5696:12)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11949:14)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12426:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12493:17)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11950:83)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12421:16)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseVar (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13384:91)
+      at JSXParserMixin.parseVarStatement (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13230:10)
+      at JSXParserMixin.parseStatementContent (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12851:23)
+      at JSXParserMixin.parseStatementLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12767:17)
+      at JSXParserMixin.parseModuleItem (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12744:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13316:36)
+      at JSXParserMixin.parseBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13309:10)
+8:16:45 AM [vite] Internal server error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+  Plugin: vite:react-babel
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx:215:16
+  213|      textTransform: 'uppercase',
+  214|      cursor: 'pointer',
+  215|      fontFamily: "'Courier Prime', monospace',
+     |                  ^
+  216|      transition: 'all 0.2s',
+  217|    },
+      at constructor (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:365:19)
+      at JSXParserMixin.raise (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6599:19)
+      at Object.unterminated (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5664:20)
+      at readStringContents (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5406:16)
+      at JSXParserMixin.readString (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6498:9)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:6258:14)
+      at JSXParserMixin.getTokenFromCode (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4797:11)
+      at JSXParserMixin.nextToken (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5782:10)
+      at JSXParserMixin.next (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5692:10)
+      at JSXParserMixin.eat (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:5696:12)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11949:14)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12426:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12493:17)
+      at JSXParserMixin.parseObjectProperty (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11950:83)
+      at JSXParserMixin.parseObjPropValue (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11978:100)
+      at JSXParserMixin.parsePropertyDefinition (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11915:17)
+      at JSXParserMixin.parseObjectLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11832:21)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11339:23)
+      at JSXParserMixin.parseExprAtom (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:4764:20)
+      at JSXParserMixin.parseExprSubscripts (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11081:23)
+      at JSXParserMixin.parseUpdate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10899:61)
+      at JSXParserMixin.parseExprOps (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10831:21)
+      at /home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:39
+      at JSXParserMixin.allowInAnd (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12421:16)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:10800:17)
+      at JSXParserMixin.parseVar (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13384:91)
+      at JSXParserMixin.parseVarStatement (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13230:10)
+      at JSXParserMixin.parseStatementContent (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12851:23)
+      at JSXParserMixin.parseStatementLike (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12767:17)
+      at JSXParserMixin.parseModuleItem (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:12744:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13316:36)
+      at JSXParserMixin.parseBlockBody (/home/coco/.openclaw/workspace/people-like-me-v2/node_modules/@babel/parser/lib/index.js:13309:10)
+8:16:55 AM [vite] hmr update /src/App.jsx, /src/index.css
+8:16:55 AM [vite] Pre-transform error: /home/coco/.openclaw/workspace/people-like-me-v2/src/pages/LandingPageDark.jsx: Unterminated string constant. (215:16)
+
+  213 |     textTransform: 'uppercase',
+  214 |     cursor: 'pointer',
+> 215 |     fontFamily: "'Courier Prime', monospace',
+      |                 ^
+  216 |     transition: 'all 0.2s',
+  217 |   },
+  218 |   filterPillActive: {
+8:59:12 AM [vite] hmr update /src/App.jsx, /src/index.css
+8:59:46 AM [vite] .env changed, restarting server...
+8:59:46 AM [vite] server restarted.
+9:35:23 PM [vite] page reload src/main.jsx
+9:46:58 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:47:10 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:47:44 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:50:56 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:51:11 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:51:38 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:52:03 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+9:52:11 PM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+10:18:56 PM [vite] .env changed, restarting server...
+10:18:56 PM [vite] server restarted.
+10:21:38 PM [vite] hmr update /src/App.jsx, /src/index.css
+10:21:39 PM [vite] Internal server error: Failed to resolve import "./pages/SignIn" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:7:19
+  22 |  import AgentBazaar from "./pages/AgentBazaar";
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+     |                      ^
+  25 |  import { api } from "./services/api";
+  26 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 9)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:21:39 PM [vite] Internal server error: Failed to resolve import "./pages/SignIn" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:7:19
+  22 |  import AgentBazaar from "./pages/AgentBazaar";
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+     |                      ^
+  25 |  import { api } from "./services/api";
+  26 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 9)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:21:39 PM [vite] Internal server error: Failed to resolve import "./pages/SignIn" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:7:19
+  22 |  import AgentBazaar from "./pages/AgentBazaar";
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+     |                      ^
+  25 |  import { api } from "./services/api";
+  26 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 9)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:21:39 PM [vite] Internal server error: Failed to resolve import "./pages/SignIn" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:7:19
+  22 |  import AgentBazaar from "./pages/AgentBazaar";
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+     |                      ^
+  25 |  import { api } from "./services/api";
+  26 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 9)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:21:39 PM [vite] Internal server error: Failed to resolve import "./pages/SignIn" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:7:19
+  22 |  import AgentBazaar from "./pages/AgentBazaar";
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+     |                      ^
+  25 |  import { api } from "./services/api";
+  26 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 9)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+      at async viteTransformMiddleware (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:62106:24)
+10:23:20 PM [vite] page reload src/pages/SignIn.jsx
+10:23:43 PM [vite] hmr update /src/App.jsx, /src/index.css
+10:23:43 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:23:43 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:23:43 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:23:43 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+10:24:04 PM [vite] page reload src/App.jsx
+10:24:05 PM [vite] Pre-transform error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+10:24:05 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+      at async viteTransformMiddleware (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:62106:24)
+10:24:05 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+      at async viteTransformMiddleware (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:62106:24)
+10:24:05 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+      at async viteTransformMiddleware (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:62106:24)
+10:24:05 PM [vite] Internal server error: Failed to resolve import "./pages/SignUp" from "src/App.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/coco/.openclaw/workspace/people-like-me-v2/src/App.jsx:8:19
+  23 |  import LandingPageDark from "./pages/LandingPageDark";
+  24 |  import SignIn from "./pages/SignIn";
+  25 |  import SignUp from "./pages/SignUp";
+     |                      ^
+  26 |  import { api } from "./services/api";
+  27 |  import "./index.css";
+      at TransformPluginContext._formatError (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 10)
+      at async TransformPluginContext.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+      at async viteTransformMiddleware (file:///home/coco/.openclaw/workspace/people-like-me-v2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:62106:24)
+10:25:56 PM [vite] page reload src/pages/SignUp.jsx
+10:26:30 PM [vite] hmr update /src/pages/SignIn.jsx, /src/index.css
+10:26:52 PM [vite] hmr update /src/pages/SignUp.jsx, /src/index.css
+11:51:22 PM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx
+11:52:20 PM [vite] hmr update /src/components/ChatButton.jsx, /src/index.css
+11:52:27 PM [vite] hmr update /src/components/LocationAutocomplete.jsx, /src/index.css
+11:52:38 PM [vite] page reload src/pages/Chat.jsx
+11:52:58 PM [vite] .env changed, restarting server...
+11:52:58 PM [vite] server restarted.
+11:56:27 PM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/ConnectButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+11:56:43 PM [vite] hmr update /src/components/LocationAutocomplete.jsx, /src/index.css
+11:58:36 PM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/ConnectButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+11:58:54 PM [vite] vite.config.js changed, restarting server...
+11:58:54 PM [vite] server restarted.
+12:08:34 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:08:47 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:08:55 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:09:13 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:09:21 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:09:36 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:09:52 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:10:20 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:10:36 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:10:43 AM [vite] hmr update /src/pages/LandingPageDark.jsx, /src/index.css
+12:10:53 AM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+12:11:26 AM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+12:15:56 AM [vite] hmr update /src/pages/SignIn.jsx, /src/index.css
+12:16:15 AM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+12:16:38 AM [vite] hmr update /src/pages/SignUp.jsx, /src/index.css
+12:16:51 AM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+12:17:10 AM [vite] hmr update /src/pages/SignIn.jsx, /src/index.css
+12:17:27 AM [vite] hmr update /src/pages/SignUp.jsx, /src/index.css
+12:17:35 AM [vite] hmr update /src/pages/SignIn.jsx, /src/index.css
+12:17:43 AM [vite] hmr update /src/pages/SignUp.jsx, /src/index.css
+12:17:48 AM [vite] hmr update /src/pages/SignIn.jsx, /src/index.css
+12:17:55 AM [vite] hmr update /src/pages/SignUp.jsx, /src/index.css
+7:35:21 AM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx
+7:35:21 AM [vite] hmr update /src/components/LocationAutocomplete.jsx, /src/index.css
+7:35:34 AM [vite] .env changed, restarting server...
+7:35:34 AM [vite] server restarted.
+7:40:56 AM [vite] page reload src/pages/Chat.jsx
+7:41:08 AM [vite] hmr update /src/App.jsx, /src/index.css, /src/pages/Onboarding.jsx, /src/pages/Profile.jsx, /src/pages/LandingPageDark.jsx, /src/pages/SignIn.jsx, /src/pages/SignUp.jsx, /src/components/ChatButton.jsx, /src/components/SecretMatchBanner.jsx, /src/components/ConnectButton.jsx, /src/components/DMFeeSettings.jsx, /src/components/MatchNotifications.jsx

@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom'
 import Onboarding from './pages/Onboarding'
 import Profile from './pages/Profile'
 import AgentBazaar from './pages/AgentBazaar'
+import LandingPageDark from './pages/LandingPageDark'
+import SignIn from './pages/SignIn'
+import SignUp from './pages/SignUp'
 import { api } from './services/api'
 import './index.css'
 
@@ -82,12 +85,46 @@ const Illustration = () => (
 
 const Navigation = ({ onSignIn, onSignUp }) => {
   const navigate = useNavigate()
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  
+  // Check auth status on mount and when localStorage changes
+  useEffect(() => {
+    const checkAuth = () => {
+      const profileId = localStorage.getItem('plm_profile_id')
+      setIsAuthenticated(!!profileId)
+    }
+    
+    checkAuth()
+    
+    // Listen for storage changes (e.g., when auth state changes in another tab)
+    window.addEventListener('storage', checkAuth)
+    
+    return () => window.removeEventListener('storage', checkAuth)
+  }, [])
+  
+  const handleSignOut = () => {
+    localStorage.removeItem('plm_profile_id')
+    localStorage.removeItem('plm_token')
+    setIsAuthenticated(false)
+    navigate('/')
+  }
+  
   return (
     <nav className="fixed top-0 left-0 right-0 flex justify-end items-center px-6 py-4 z-50 bg-[#F1EEE3]/80 backdrop-blur-sm">
-      <button onClick={onSignIn} className="nav-link">Sign In</button>
-      <button onClick={onSignUp} className="nav-link">Sign Up</button>
-      <button onClick={() => navigate('/profile')} className="nav-link">Profile</button>
-      <button onClick={() => navigate('/agents')} className="nav-link">Agents</button>
+      {isAuthenticated ? (
+        <>
+          <button onClick={() => navigate('/profile')} className="nav-link">Profile</button>
+          <button onClick={() => navigate('/agents')} className="nav-link">Agents</button>
+          <button onClick={handleSignOut} className="nav-link">Sign Out</button>
+        </>
+      ) : (
+        <>
+          <button onClick={onSignIn} className="nav-link">Sign In</button>
+          <button onClick={onSignUp} className="nav-link">Sign Up</button>
+          <button onClick={() => navigate('/profile')} className="nav-link">Profile</button>
+          <button onClick={() => navigate('/agents')} className="nav-link">Agents</button>
+        </>
+      )}
     </nav>
   )
 }
@@ -444,7 +481,10 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<LandingPageDark />} />
+        <Route path="/landing-original" element={<LandingPage />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/agents" element={<AgentBazaar />} />

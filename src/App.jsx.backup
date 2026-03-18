@@ -1,0 +1,875 @@
+import React, { useState, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom'
+import Groups from './pages/Groups'
+import GroupDetail from './pages/GroupDetail'
+import Onboarding from './pages/OnboardingV2'
+import Profile from './pages/Profile'
+import AgentBazaar from './pages/AgentBazaar'
+import Chat from './pages/Chat'
+import { LocationAutocomplete } from './components/LocationAutocomplete'
+import { FindSimilarButton, SimilarPeopleResults } from './components/FindSimilarButton'
+import { api, authStore } from './services/api'
+import './index.css'
+
+// Hand-drawn SVG Search Border Component
+const HandDrawnBorder = () => {
+  return (
+    <svg 
+      className="hand-drawn-border" 
+      viewBox="0 0 500 56"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <filter id="line-boil" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" seed="1" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="line-boil-intense" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" result="noise" seed="2" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <rect x="2" y="2" width="496" height="52" fill="none" stroke="#2a2a2a" strokeWidth="1.2" className="irregular-dash" rx="2" ry="2" style={{ strokeDasharray: '10,5,8,6,12,4,9,7,11,5' }} />
+    </svg>
+  )
+}
+
+// Hand-drawn border for advanced search - expands dynamically
+const HandDrawnBorderAdvanced = ({ rowCount }) => {
+  // Match actual rendered heights:
+  // - Each row: 60px min-height + 20px margin = 80px
+  // - Buttons section: ~70px
+  // - Container padding: 48px (24px top + 24px bottom)
+  // 1 row: 80 + 70 + 48 = 198px, round to 220
+  // Each extra row adds 80px
+  const height = 220 + (rowCount - 1) * 80
+  
+  return (
+    <svg 
+      className="hand-drawn-border-advanced" 
+      viewBox={`0 0 500 ${height}`} 
+      preserveAspectRatio="none"
+      style={{ height: `${height}px` }}
+    >
+      <defs>
+        <filter id="line-boil-advanced" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" seed="3" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <rect x="2" y="2" width="496" height={height - 4} fill="none" stroke="#2a2a2a" strokeWidth="1.2" className="irregular-dash" rx="4" ry="4" style={{ strokeDasharray: '10,5,8,6,12,4,9,7,11,5' }} />
+    </svg>
+  )
+}
+
+const SearchIcon = () => (
+  <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <circle cx="11" cy="11" r="8"/>
+    <path d="m21 21-4.35-4.35"/>
+  </svg>
+)
+
+const ChevronIcon = ({ isOpen }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }}>
+    <path d="m6 9 6 6 6-6"/>
+  </svg>
+)
+
+const CloseIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M18 6 6 18M6 6l12 12"/>
+  </svg>
+)
+
+const Illustration = () => (
+  <img src="/people_cropped.png" alt="Four people celebrating" className="h-auto md:w-[125%] w-[110%] illustration-img" style={{ maxWidth: 'none', marginTop: '-15px', filter: 'contrast(1.05) brightness(0.98)' }} />
+)
+
+const ChatIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+)
+
+const Navigation = ({ onSignIn, onSignUp, profile, onSignOut }) => {
+  const navigate = useNavigate()
+  const isSignedIn = !!profile
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 flex justify-end items-center px-6 py-4 z-50 bg-[#F1EEE3]/80 backdrop-blur-sm">
+      {!isSignedIn ? (
+        <>
+          <button onClick={onSignIn} className="nav-link">Sign In</button>
+          <button onClick={onSignUp} className="nav-link">Sign Up</button>
+        </>
+      ) : (
+        <button onClick={onSignOut} className="nav-link">Sign Out</button>
+      )}
+      <button onClick={() => navigate('/groups')} className="nav-link">Groups</button>
+      <button onClick={() => navigate('/chat')} className="nav-link flex items-center gap-1">
+        <ChatIcon />
+        <span>Messages</span>
+      </button>
+      <button onClick={() => navigate('/profile')} className="nav-link">
+        {profile?.display_name || 'Profile'}
+      </button>
+      <button onClick={() => navigate('/agents')} className="nav-link">Agents</button>
+    </nav>
+  )
+}
+
+const AuthModal = ({ isOpen, onClose, type, onSuccess }) => {
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  if (!isOpen) return null
+  const isSignIn = type === 'signin'
+
+  const handleEthereumAuth = async () => {
+    setIsLoading(true)
+    setError(null)
+
+    try {
+      // Check if MetaMask is installed
+      if (!window.ethereum) {
+        throw new Error('MetaMask not installed. Please install MetaMask to sign in.')
+      }
+      console.log('MetaMask detected, requesting accounts...')
+
+      // Request account access
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' })
+      console.log('Accounts received:', accounts)
+      const address = accounts[0]
+
+      // Get nonce from backend
+      console.log('Fetching nonce from backend...')
+      const { nonce } = await api.getNonce()
+      console.log('Nonce received:', nonce)
+
+      // Create SIWE message
+      const now = new Date().toISOString()
+      const message = `peoplelikeme.local wants you to sign in with your Ethereum account:\n${address}\n\nSign in to People Like Me\n\nURI: http://localhost:5173\nVersion: 1\nChain ID: 1\nNonce: ${nonce}\nIssued At: ${now}`
+
+      // Sign message
+      const signature = await window.ethereum.request({
+        method: 'personal_sign',
+        params: [message, address]
+      })
+
+      // Verify with backend
+      const siweMessage = {
+        domain: 'peoplelikeme.local',
+        address: address,
+        statement: 'Sign in to People Like Me',
+        uri: 'http://localhost:5173',
+        version: '1',
+        chain_id: 1,
+        nonce: nonce,
+        issued_at: now
+      }
+
+      console.log('About to call api.verifySiwe...')
+      console.log('API URL:', import.meta.env.VITE_API_URL || 'http://localhost:8000')
+      const result = await api.verifySiwe(siweMessage, signature)
+      console.log('api.verifySiwe returned:', result)
+      console.log('SIWE result:', result)
+
+      if (result.success) {
+        if (result.is_new_user) {
+          // New user - store address and go to onboarding
+          console.log('New user, storing wallet address:', result.address)
+          localStorage.setItem('plm_wallet_address', result.address)
+          onClose()
+          onSuccess?.(true)  // Pass isNewUser=true
+        } else {
+          // Existing user - store profile ID
+          console.log('Returning user, storing profile_id:', result.profile_id)
+          authStore.setProfileId(result.profile_id)
+          console.log('Stored profile_id, verifying:', authStore.getProfileId())
+          onClose()
+          onSuccess?.(false)  // Pass isNewUser=false
+        }
+      }
+    } catch (err) {
+      console.error('Full error:', err)
+      setError(err.message || 'Authentication failed')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleDemoAuth = () => {
+    // For testing without MetaMask - just go to onboarding
+    onClose()
+    onSuccess?.()
+  }
+
+  return (
+    <div className="modal-overlay active" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose}><CloseIcon /></button>
+        <h2 className="modal-title">{isSignIn ? 'Sign In' : 'Sign Up'}</h2>
+
+        {error && (
+          <div className="mb-4 p-3 border border-dashed border-[#8a3a3a] rounded bg-[#fff5f5] text-[#8a3a3a] text-sm" style={{ fontFamily: 'Courier Prime, monospace' }}>
+            {error}
+          </div>
+        )}
+
+        <button
+          className="auth-option ethereum"
+          onClick={handleEthereumAuth}
+          disabled={isLoading}
+        >
+          {isLoading ? 'Connecting...' : (isSignIn ? 'Sign In With Ethereum' : 'Use Ethereum Wallet')}
+        </button>
+
+        <div className="auth-divider">or</div>
+
+        <button
+          className="auth-option"
+          onClick={handleDemoAuth}
+          disabled={isLoading}
+        >
+          {isSignIn ? 'Continue as Guest' : 'Create Profile (No Wallet)'}
+        </button>
+
+        <p className="mt-4 text-xs text-[#5a5a5a] text-center" style={{ fontFamily: 'Courier Prime, monospace' }}>
+          Ethereum sign-in is secure and passwordless.<br/>
+          We'll never access your funds without permission.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+const ImportanceMeter = ({ onChange }) => {
+  const [level, setLevel] = useState(0)
+  const handleClick = (newLevel) => { setLevel(newLevel); onChange?.(newLevel) }
+  return (
+    <div className="importance-meter">
+      {[1, 2, 3, 4, 5].map((l) => (
+        <div key={l} className={`importance-segment ${l <= level ? 'active' : ''} ${l === 5 ? 'crucial' : ''}`} onClick={() => handleClick(l)}>
+          {l === 5 && l <= level && <span className="crucial-label">Crucial</span>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const ImportanceTooltip = () => {
+  const [showTooltip, setShowTooltip] = useState(false)
+  return (
+    <div className="importance-tooltip-container">
+      <span className="importance-question-mark" onMouseEnter={() => setShowTooltip(true)} onMouseLeave={() => setShowTooltip(false)}>?</span>
+      {showTooltip && <div className="importance-tooltip">Click to rank how important this trait is to you</div>}
+    </div>
+  )
+}
+
+const SearchRow = ({ onAdd, onRemove, canAdd, canRemove }) => {
+  return (
+    <div className="search-row-advanced">
+      <div className="search-input-container-advanced">
+        <input type="text" className="search-input-field-advanced" placeholder="Enter interest or keyword..." />
+        <div className="importance-row"><ImportanceMeter /><ImportanceTooltip /></div>
+      </div>
+      {canAdd && <button className="add-button-advanced" onClick={onAdd}>+</button>}
+      {canRemove && <button className="remove-button-advanced" onClick={onRemove}>−</button>}
+    </div>
+  )
+}
+
+// Search Intent Toggle Component
+const SearchIntentToggle = ({ value, onChange }) => {
+  const [isOpen, setIsOpen] = useState(false)
+  
+  const options = [
+    { key: 'friends', label: 'F', full: 'Friends' },
+    { key: 'dates', label: 'D', full: 'Dates' }
+  ]
+  
+  const current = options.find(o => o.key === value) || options[0]
+  
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-10 h-10 rounded-full border-2 border-dashed border-[#2a2a2a] flex items-center justify-center text-[#2a2a2a] font-bold text-lg hover:bg-[#2a2a2a] hover:text-[#F1EEE3] transition-colors"
+        style={{ fontFamily: 'Courier Prime, monospace' }}
+        title={`Search for ${current.full}`}
+      >
+        {current.label}
+      </button>
+      
+      {isOpen && (
+        <div className="absolute top-full right-0 mt-2 bg-[#F1EEE3] border border-dashed border-[#2a2a2a] rounded-lg shadow-lg z-20 overflow-hidden">
+          {options.map((opt) => (
+            <button
+              key={opt.key}
+              onClick={() => { onChange(opt.key); setIsOpen(false) }}
+              className={`block w-full px-4 py-2 text-left text-sm whitespace-nowrap transition-colors ${
+                value === opt.key 
+                  ? 'bg-[#2a2a2a] text-[#F1EEE3]' 
+                  : 'hover:bg-[#2a2a2a] hover:text-[#F1EEE3]'
+              }`}
+              style={{ fontFamily: 'Courier Prime, monospace' }}
+            >
+              <span className="font-bold mr-2">{opt.label}</span>
+              {opt.full}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Location Selector Component
+const LocationSelector = ({ profile }) => {
+  const defaultLocation = profile?.location_name || 'Planet Earth'
+  const [location, setLocation] = useState(defaultLocation)
+  const [isEditing, setIsEditing] = useState(false)
+  const [selectedCoords, setSelectedCoords] = useState(null)
+  
+  // Update location when profile changes
+  useEffect(() => {
+    if (profile?.location_name) {
+      setLocation(profile.location_name)
+    }
+  }, [profile?.location_name])
+
+  const handleSelect = (name, lat, lon) => {
+    setLocation(name)
+    setSelectedCoords({ lat, lon })
+    setIsEditing(false)
+  }
+
+  if (isEditing) {
+    return (
+      <div className="flex items-center justify-center gap-2 text-sm">
+        <span style={{ fontFamily: 'Courier Prime, monospace' }}>Location:</span>
+        <div className="w-48">
+          <LocationAutocomplete
+            value={location === 'Planet Earth' ? '' : location}
+            onChange={handleSelect}
+            placeholder="Start typing..."
+          />
+        </div>
+        <button
+          onClick={() => setIsEditing(false)}
+          className="text-[#aaa] hover:text-[#8a3a3a] px-1"
+          style={{ fontFamily: 'Courier Prime, monospace' }}
+        >
+          ×
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <button
+      onClick={() => setIsEditing(true)}
+      className="flex items-center justify-center gap-1 text-sm text-[#5a5a5a] hover:text-[#2a2a2a] transition-colors border-b border-dashed border-transparent hover:border-[#2a2a2a] pb-1"
+      style={{ fontFamily: 'Courier Prime, monospace' }}
+    >
+      <span>📍</span>
+      <span>Search location: {location}</span>
+    </button>
+  )
+}
+
+// Landing Page Component
+function LandingPage() {
+  const navigate = useNavigate()
+  const [modalOpen, setModalOpen] = useState(false)
+  const [modalType, setModalType] = useState('signin')
+  const [advancedSearchOpen, setAdvancedSearchOpen] = useState(false)
+  const [searchRows, setSearchRows] = useState([{ id: 1 }])
+  const [selectedCategories, setSelectedCategories] = useState([])
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchResults, setSearchResults] = useState(null)
+  const [isSearching, setIsSearching] = useState(false)
+  const [searchError, setSearchError] = useState(null)
+  const [searchIntent, setSearchIntent] = useState('friends')
+  const [profile, setProfile] = useState(null)
+  const [advancedSearchResults, setAdvancedSearchResults] = useState(null)
+  const [isAdvancedSearching, setIsAdvancedSearching] = useState(false)
+  const [advancedSearchError, setAdvancedSearchError] = useState(null)
+  const [similarPeople, setSimilarPeople] = useState(null)
+  const [showSignInPrompt, setShowSignInPrompt] = useState(false)
+  
+  // Load profile if signed in
+  useEffect(() => {
+    const loadProfile = async () => {
+      const profileId = authStore.getProfileId()
+      if (profileId) {
+        try {
+          const data = await api.getProfile(profileId)
+          setProfile(data)
+        } catch (err) {
+          // Profile not found or error, clear the stored ID
+          authStore.clear()
+          setProfile(null)
+        }
+      } else {
+        setProfile(null)
+      }
+    }
+    loadProfile()
+    
+    // Reload profile when window gains focus (e.g., after onboarding)
+    const handleFocus = () => loadProfile()
+    window.addEventListener('focus', handleFocus)
+    return () => window.removeEventListener('focus', handleFocus)
+  }, [])
+  
+  const handleSignOut = () => {
+    authStore.clear()
+    setProfile(null)
+  }
+  
+  const openModal = (type) => { setModalType(type); setModalOpen(true) }
+  const closeModal = () => setModalOpen(false)
+  
+  const handleAuthSuccess = async (isNewUser = false) => {
+    console.log('handleAuthSuccess called, isNewUser:', isNewUser)
+    closeModal()
+    // Reload profile after successful auth
+    const profileId = authStore.getProfileId()
+    console.log('Retrieved profileId from store:', profileId)
+    if (profileId) {
+      try {
+        const data = await api.getProfile(profileId)
+        console.log('Loaded profile data:', data)
+        setProfile(data)
+      } catch (err) {
+        console.error('Failed to load profile:', err)
+      }
+    }
+    // Only go to onboarding for new users - returning users go to profile
+    console.log('Deciding navigation: isNewUser=', isNewUser, 'profileId=', profileId)
+    if (isNewUser || !profileId) {
+      console.log('Navigating to onboarding')
+      navigate('/onboarding')
+    } else {
+      console.log('Navigating to profile')
+      navigate('/profile')
+    }
+  }
+  const toggleAdvancedSearch = () => setAdvancedSearchOpen(!advancedSearchOpen)
+  const addSearchRow = () => { if (searchRows.length < 15) setSearchRows([...searchRows, { id: Date.now() }]) }
+  const removeSearchRow = (index) => {
+    const newRows = searchRows.filter((_, i) => i !== index)
+    setSearchRows(newRows.length ? newRows : [{ id: Date.now() }])
+  }
+  const toggleCategory = (category) => {
+    setSelectedCategories(prev => prev.includes(category) ? prev.filter(c => c !== category) : [...prev, category])
+  }
+  
+  const handleAdvancedSearch = async () => {
+    // Collect all non-empty search terms
+    const inputs = document.querySelectorAll('.search-input-field-advanced')
+    const terms = []
+    inputs.forEach(input => {
+      const value = input.value.trim()
+      if (value) terms.push(value.toLowerCase())
+    })
+    
+    if (terms.length === 0) return
+    
+    setIsAdvancedSearching(true)
+    setAdvancedSearchError(null)
+    
+    try {
+      // For now, use the regular search API with combined terms
+      const combinedQuery = terms.join(' ')
+      const [semanticResults, nameResults] = await Promise.allSettled([
+        api.searchProfiles(combinedQuery, { limit: 20, intent: searchIntent }),
+        api.searchProfilesByName(combinedQuery, 20)
+      ])
+      
+      // Process results with keyword matching
+      const merged = { results: [], total_found: 0 }
+      const seenIds = new Set()
+      
+      // Helper to count matched keywords
+      const countMatches = (profile, searchTerms) => {
+        let matches = 0
+        const searchText = [
+          profile.display_name || '',
+          profile.bio || '',
+          ...(profile.interests || []).map(i => i.label || '')
+        ].join(' ').toLowerCase()
+        
+        searchTerms.forEach(term => {
+          if (searchText.includes(term)) matches++
+        })
+        return matches
+      }
+      
+      // Add name matches first
+      if (nameResults.status === 'fulfilled' && nameResults.value) {
+        nameResults.value.forEach(profile => {
+          if (!seenIds.has(profile.id)) {
+            seenIds.add(profile.id)
+            const matchedKeywords = countMatches(profile, terms)
+            merged.results.push({
+              profile: profile,
+              similarity_score: 1.0,
+              matched_keywords: matchedKeywords,
+              total_keywords: terms.length
+            })
+          }
+        })
+      }
+      
+      // Add semantic matches
+      if (semanticResults.status === 'fulfilled' && semanticResults.value?.results) {
+        semanticResults.value.results.forEach(result => {
+          if (!seenIds.has(result.profile?.id)) {
+            seenIds.add(result.profile?.id)
+            const matchedKeywords = countMatches(result.profile, terms)
+            merged.results.push({
+              ...result,
+              matched_keywords: matchedKeywords,
+              total_keywords: terms.length
+            })
+          }
+        })
+      }
+      
+      merged.total_found = seenIds.size
+      setAdvancedSearchResults(merged)
+    } catch (err) {
+      setAdvancedSearchError(err.message)
+    } finally {
+      setIsAdvancedSearching(false)
+    }
+  }
+  
+  const handleSearch = async (e) => {
+    if (e) e.preventDefault()
+    if (!searchQuery.trim()) return
+    
+    setIsSearching(true)
+    setSearchError(null)
+    
+    try {
+      // Run both searches in parallel
+      const [semanticResults, nameResults] = await Promise.allSettled([
+        api.searchProfiles(searchQuery, {
+          limit: 10,
+          intent: searchIntent
+        }),
+        api.searchProfilesByName(searchQuery, 10)
+      ])
+      
+      // Merge results - name matches first, then semantic
+      const merged = {
+        results: [],
+        total_found: 0,
+        search_time_ms: 0
+      }
+      
+      const seenIds = new Set()
+      
+      // Add name matches first (exact match priority)
+      if (nameResults.status === 'fulfilled' && nameResults.value) {
+        const nameMatches = nameResults.value
+        nameMatches.forEach(profile => {
+          if (!seenIds.has(profile.id)) {
+            seenIds.add(profile.id)
+            merged.results.push({
+              profile: profile,
+              similarity_score: 1.0 // Perfect match for name
+            })
+          }
+        })
+      }
+      
+      // Add semantic matches
+      if (semanticResults.status === 'fulfilled' && semanticResults.value) {
+        const semantic = semanticResults.value
+        merged.search_time_ms = semantic.search_time_ms || 0
+        if (semantic.results) {
+          semantic.results.forEach(result => {
+            if (!seenIds.has(result.profile?.id)) {
+              seenIds.add(result.profile?.id)
+              merged.results.push(result)
+            }
+          })
+        }
+        merged.total_found = seenIds.size
+      }
+      
+      setSearchResults(merged)
+    } catch (err) {
+      setSearchError(err.message)
+    } finally {
+      setIsSearching(false)
+    }
+  }
+  
+  return (
+    <div className="min-h-screen flex flex-col items-center bg-[#F1EEE3] px-4 sm:px-6 md:px-12 lg:px-24 pt-20 pb-10">
+      <Navigation 
+        onSignIn={() => openModal('signin')} 
+        onSignUp={() => openModal('signup')} 
+        profile={profile}
+        onSignOut={handleSignOut}
+      />
+      <AuthModal 
+        isOpen={modalOpen} 
+        onClose={closeModal} 
+        type={modalType}
+        onSuccess={handleAuthSuccess}
+      />
+      
+      <h1 className="text-2xl md:text-3xl tracking-[0.15em] mb-2 text-[#2a2a2a] font-normal">people like me</h1>
+      <p className="text-xs md:text-sm tracking-[0.08em] mb-12 text-[#5a5a5a] font-normal text-center" style={{ fontFamily: 'Courier Prime, monospace' }}>
+        (a search engine for people who want to be found)
+      </p>
+      
+      <div className="w-full max-w-[480px] flex items-center gap-3">
+        <form onSubmit={handleSearch} className="search-wrapper flex-1" style={{ height: '56px' }}>
+          <HandDrawnBorder />
+          <SearchIcon />
+          <input 
+            type="text" 
+            className="search-input" 
+            placeholder="Search for people..." 
+            aria-label="Search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </form>
+        <SearchIntentToggle value={searchIntent} onChange={setSearchIntent} />
+      </div>
+      
+      {/* Search Results */}
+      {(isSearching || searchError || searchResults) && (
+        <div className="w-full max-w-[480px] mt-4 mb-4">
+          {isSearching && (
+            <p className="text-center text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+              Searching...
+            </p>
+          )}
+          {searchError && (
+            <p className="text-center text-[#8a3a3a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+              Error: {searchError}
+            </p>
+          )}
+          {searchResults && searchResults.results && Array.isArray(searchResults.results) && (
+            <div className="bg-white/50 rounded-lg p-4 border border-dashed border-[#2a2a2a]">
+              <p className="text-sm text-[#5a5a5a] mb-3" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                Found {searchResults.total_found || 0} people ({(searchResults.search_time_ms || 0).toFixed(0)}ms)
+              </p>
+              <div className="space-y-3">
+                {searchResults.results.length === 0 ? (
+                  <p className="text-sm text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                    No matches found. Try a different search term.
+                  </p>
+                ) : (
+                  searchResults.results.slice(0, 5).map((result, i) => (
+                    <div 
+                      key={i} 
+                      className="p-3 border border-dashed border-[#aaa] rounded cursor-pointer hover:border-[#2a2a2a] transition-colors"
+                      onClick={() => navigate(`/profile?id=${result.profile?.id}`)}
+                    >
+                      <div className="flex justify-between items-start">
+                        <h3 className="font-medium text-[#2a2a2a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                          {result.profile?.display_name || 'Anonymous'}
+                        </h3>
+                        <span className="text-xs text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                          {((result.similarity_score || 0) * 100).toFixed(0)}% match
+                        </span>
+                      </div>
+                      <p className="text-sm text-[#5a5a5a] mt-1 line-clamp-2" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                        {(result.profile?.bio || '').slice(0, 100)}...
+                      </p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      
+      {/* Find My People button */}
+      <div className="w-full max-w-[480px] mt-4 mb-2 flex justify-center">
+        {profile ? (
+          <FindSimilarButton 
+            onResults={(results) => {
+              setSimilarPeople(results)
+            }} 
+          />
+        ) : (
+          <button
+            onClick={() => setShowSignInPrompt(true)}
+            className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600 font-medium flex items-center gap-2"
+          >
+            🔮 Find My People
+          </button>
+        )}
+      </div>
+      
+      {/* Sign in prompt */}
+      {showSignInPrompt && (
+        <div className="w-full max-w-[480px] mt-2 mb-4 p-4 bg-amber-50 border border-dashed border-amber-400 rounded-lg text-center">
+          <p className="text-amber-800 mb-3" style={{ fontFamily: 'Courier Prime, monospace' }}>
+            🔒 Must be signed in for this feature
+          </p>
+          <button
+            onClick={() => { setShowSignInPrompt(false); openModal('signin') }}
+            className="px-4 py-2 bg-amber-500 text-white rounded hover:bg-amber-600"
+            style={{ fontFamily: 'Courier Prime, monospace' }}
+          >
+            Sign In
+          </button>
+        </div>
+      )}
+      
+      {/* Similar People Results */}
+      {similarPeople && (
+        <div className="w-full max-w-[480px] mt-4 mb-4">
+          <SimilarPeopleResults 
+            results={similarPeople}
+            onProfileClick={(id) => navigate(`/profile?id=${id}`)}
+          />
+          <button
+            onClick={() => setSimilarPeople(null)}
+            className="mt-4 text-sm text-[#5a5a5a] hover:text-[#2a2a2a] border-b border-dashed border-transparent hover:border-[#2a2a2a]"
+            style={{ fontFamily: 'Courier Prime, monospace' }}
+          >
+            Hide results
+          </button>
+        </div>
+      )}
+      
+      {/* Location selector */}
+      <div className="w-full max-w-[480px] mt-2 mb-2 flex justify-center relative z-50">
+        <LocationSelector profile={profile} />
+      </div>
+      
+      <button className="advanced-search-link" onClick={toggleAdvancedSearch}>
+        Advanced Search <ChevronIcon isOpen={advancedSearchOpen} />
+      </button>
+      
+      <div className="illustration-container" style={{ maxWidth: '550px', width: '100%', overflow: 'visible', marginTop: '-10px' }}>
+        <Illustration />
+      </div>
+      
+      <div className={`advanced-search-section ${advancedSearchOpen ? 'active' : ''}`}>
+        <div className="advanced-search-container">
+          <HandDrawnBorderAdvanced rowCount={searchRows.length} />
+          <div className="advanced-search-content">
+            {searchRows.map((row, index) => (
+              <SearchRow key={row.id} onAdd={addSearchRow} onRemove={() => removeSearchRow(index)} canAdd={index === searchRows.length - 1 && searchRows.length < 15} canRemove={searchRows.length > 1} />
+            ))}
+            <div className="category-buttons-container">
+              {['friends', 'dates', 'groups'].map((category) => (
+                <button key={category} className={`category-btn ${selectedCategories.includes(category) ? 'active' : ''}`} onClick={() => toggleCategory(category)}>{category}</button>
+              ))}
+            </div>
+            <div className="flex justify-center mt-4 mb-2">
+              <button 
+                onClick={handleAdvancedSearch}
+                disabled={isAdvancedSearching}
+                className="px-6 py-2 border border-dashed border-[#2a2a2a] rounded hover:bg-[#2a2a2a] hover:text-[#F1EEE3] transition-colors disabled:opacity-50"
+                style={{ fontFamily: 'Courier Prime, monospace' }}
+              >
+                {isAdvancedSearching ? 'Searching...' : 'Search'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Advanced Search Results */}
+      {(advancedSearchResults || isAdvancedSearching || advancedSearchError) && advancedSearchOpen && (
+        <div className="w-full max-w-[480px] mt-4 mb-4">
+          {isAdvancedSearching && (
+            <p className="text-center text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+              Searching...
+            </p>
+          )}
+          {advancedSearchError && (
+            <p className="text-center text-[#8a3a3a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+              Error: {advancedSearchError}
+            </p>
+          )}
+          {advancedSearchResults && advancedSearchResults.results && (
+            <div className="bg-white/50 rounded-lg p-4 border border-dashed border-[#2a2a2a]">
+              <p className="text-sm text-[#5a5a5a] mb-3" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                Found {advancedSearchResults.total_found || 0} people
+              </p>
+              <div className="space-y-3">
+                {advancedSearchResults.results.length === 0 ? (
+                  <p className="text-sm text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                    No matches found. Try different keywords.
+                  </p>
+                ) : (
+                  advancedSearchResults.results.slice(0, 5).map((result, i) => {
+                    const matched = result.matched_keywords || 0
+                    const total = result.total_keywords || 1
+                    const matchText = matched === total 
+                      ? `matched all ${total} keywords!`
+                      : `matched ${matched} keywords`
+                    
+                    return (
+                      <div 
+                        key={i} 
+                        className="p-3 border border-dashed border-[#aaa] rounded cursor-pointer hover:border-[#2a2a2a] transition-colors"
+                        onClick={() => navigate(`/profile?id=${result.profile?.id}`)}
+                      >
+                        <div className="flex justify-between items-start">
+                          <h3 className="font-medium text-[#2a2a2a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                            {result.profile?.display_name || 'Anonymous'}
+                          </h3>
+                          <span className="text-xs text-[#2a2a2a] font-medium" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                            {matchText}
+                          </span>
+                        </div>
+                        <p className="text-sm text-[#5a5a5a] mt-1 line-clamp-2" style={{ fontFamily: 'Courier Prime, monospace' }}>
+                          {(result.profile?.bio || '').slice(0, 100)}...
+                        </p>
+                      </div>
+                    )
+                  })
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      
+      <div className="flex-grow min-h-[50vh]"></div>
+      
+      <footer className="pt-16 pb-12 text-center">
+        <p className="text-base tracking-[0.12em] text-[#2a2a2a] mb-2" style={{ fontFamily: 'Courier Prime, monospace' }}>It's stupid we had to build this site.</p>
+        <p className="text-sm text-[#6a6a6a]" style={{ fontFamily: 'Courier Prime, monospace' }}>Literally not an engagement farm. A public good.</p>
+      </footer>
+    </div>
+  )
+}
+
+// Main App with Router
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/groups" element={<Groups />} />
+        <Route path="/groups/:id" element={<GroupDetail />} />
+        <Route path="/agents" element={<AgentBazaar />} />
+        <Route path="/chat" element={<Chat />} />
+      </Routes>
+    </Router>
+  )
+}
+
+export default App

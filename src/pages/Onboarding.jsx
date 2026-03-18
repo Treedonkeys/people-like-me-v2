@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { api, authStore } from '../services/api'
+import { LocationAutocomplete } from '../components/LocationAutocomplete'
 
 // Tooltip component
 const Tooltip = ({ text }) => {
@@ -39,8 +40,6 @@ function Onboarding() {
   const [formData, setFormData] = useState({
     name: '',
     bio: '',
-    datingBio: '',
-    showDatingBio: false,
     location: '',
     interests: [],
     newInterest: '',
@@ -57,12 +56,28 @@ function Onboarding() {
         try {
           const profile = await api.getProfile(editProfileId)
           
-          const interestsArray = Object.entries(profile.interests || {}).map(([label, data]) => {
-            if (typeof data === 'object') {
-              return { label, rating: data.rating || 3, visibility: data.visibility || 'public' }
-            }
-            return { label, rating: data, visibility: 'public' }
-          })
+          // Handle interests as array or legacy dict format
+          let interestsArray = []
+          if (Array.isArray(profile.interests)) {
+            interestsArray = profile.interests.map(i => {
+              if (typeof i === 'string') {
+                return { label: i, rating: 3, visibility: 'public' }
+              }
+              return { 
+                label: i.label || 'Unknown', 
+                rating: i.rating || 3, 
+                visibility: i.visibility || 'public' 
+              }
+            })
+          } else if (profile.interests && typeof profile.interests === 'object') {
+            // Legacy dict format
+            interestsArray = Object.entries(profile.interests).map(([label, data]) => {
+              if (typeof data === 'object') {
+                return { label, rating: data.rating || 3, visibility: data.visibility || 'public' }
+              }
+              return { label, rating: data, visibility: 'public' }
+            })
+          }
           
           const secretInterestsArray = (profile.secret_interests || []).map(s => 
             typeof s === 'string' ? { label: s, rating: 3 } : { label: s.label || s, rating: s.rating || 3 }
@@ -71,8 +86,6 @@ function Onboarding() {
           setFormData({
             name: profile.display_name || '',
             bio: profile.bio || '',
-            datingBio: profile.dating_bio || '',
-            showDatingBio: !!profile.dating_bio,
             location: profile.location_name || '',
             interests: interestsArray,
             newInterest: '',
@@ -225,9 +238,13 @@ function Onboarding() {
       const profileData = {
         display_name: formData.name,
         bio: formData.bio,
-        dating_bio: formData.showDatingBio ? formData.datingBio : null,
+
         location_name: formData.location,
-        interests: allInterests,
+        interests: formData.interests.map(i => ({
+          label: i.label,
+          rating: i.rating,
+          visibility: i.visibility || 'public'
+        })),
         secret_interests: formData.secretInterests.map(i => ({
           label: i.label,
           rating: i.rating
@@ -237,12 +254,20 @@ function Onboarding() {
         photos: photos.map(p => p.url).filter(url => url.startsWith('http') || url.startsWith('data:') || url.startsWith('blob:'))
       }
       
+      // Add wallet address if user signed in with Ethereum
+      const walletAddress = localStorage.getItem('plm_wallet_address')
+      if (walletAddress) {
+        profileData.wallet_address = walletAddress
+      }
+
       if (isEditMode) {
         await api.updateProfile(editProfileId, profileData)
         navigate('/profile')
       } else {
         const profile = await api.createProfile(profileData)
         authStore.setProfileId(profile.id)
+        // Clear wallet address from localStorage after successful profile creation
+        localStorage.removeItem('plm_wallet_address')
         navigate('/profile')
       }
     } catch (err) {
@@ -313,63 +338,18 @@ function Onboarding() {
           />
         </section>
         
-        {/* Dating Bio */}
-        <section className="mb-16">
-          {!formData.showDatingBio ? (
-            <button
-              onClick={() => setFormData({...formData, showDatingBio: true})}
-              className="flex items-center gap-2 text-sm text-[#5a5a5a] hover:text-[#2a2a2a] transition-colors border border-dashed border-[#aaa] rounded-full px-4 py-2"
-              style={{ fontFamily: 'Courier Prime, monospace' }}
-            >
-              <span>+</span>
-              <span>Add a dating bio</span>
-              <Tooltip text="Only visible to those searching for dates" />
-            </button>
-          ) : (
-            <>
-              <div className="flex justify-between items-baseline mb-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-6 h-6 rounded-full border border-dashed border-[#2a2a2a] flex items-center justify-center text-xs text-[#2a2a2a]" style={{ fontFamily: 'Courier Prime, monospace' }}>3</span>
-                  <label className="text-sm text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
-                    Dating bio
-                    <Tooltip text="Only visible to those searching for dates" />
-                  </label>
-                </div>
-                <button
-                  onClick={() => setFormData({...formData, showDatingBio: false, datingBio: ''})}
-                  className="text-xs text-[#aaa] hover:text-[#8a3a3a]"
-                  style={{ fontFamily: 'Courier Prime, monospace' }}
-                >
-                  Remove
-                </button>
-              </div>
-              <textarea
-                value={formData.datingBio}
-                onChange={(e) => setFormData({...formData, datingBio: e.target.value})}
-                placeholder="What are you looking for in a partner? What makes you a great date?"
-                rows={3}
-                className="w-full bg-transparent border-b border-dashed border-[#2a2a2a] pb-2 outline-none focus:border-solid resize-none"
-                style={{ fontFamily: 'Courier Prime, monospace' }}
-              />
-            </>
-          )}
-        </section>
-        
         {/* Location */}
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-3">
-            <span className="w-6 h-6 rounded-full border border-dashed border-[#2a2a2a] flex items-center justify-center text-xs text-[#2a2a2a]" style={{ fontFamily: 'Courier Prime, monospace' }}>4</span>
+            <span className="w-6 h-6 rounded-full border border-dashed border-[#2a2a2a] flex items-center justify-center text-xs text-[#2a2a2a]" style={{ fontFamily: 'Courier Prime, monospace' }}>3</span>
             <label className="text-sm text-[#5a5a5a]" style={{ fontFamily: 'Courier Prime, monospace' }}>
               Where are you?
             </label>
           </div>
-          <input
-            type="text"
+          <LocationAutocomplete
             value={formData.location}
-            onChange={(e) => setFormData({...formData, location: e.target.value})}
-            placeholder="Denver, CO or Planet Earth"
-            className="w-full bg-transparent border-b border-dashed border-[#2a2a2a] pb-2 outline-none focus:border-solid"
-            style={{ fontFamily: 'Courier Prime, monospace' }}
+            onChange={(name, lat, lon) => setFormData({...formData, location: name})}
+            placeholder="Start typing (e.g., Charlotte, NC)"
           />
         </section>
         

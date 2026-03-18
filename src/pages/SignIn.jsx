@@ -24,7 +24,7 @@ export default function SignIn() {
       console.log('[AUTH] Login successful:', { has_token: !!result.token, is_new_user: result.is_new_user })
       
       if (result.token) {
-        localStorage.setItem('token', result.token)
+        localStorage.setItem('plm_token', result.token)
         localStorage.setItem('plm_profile_id', result.profile_id)
         navigate(result.is_new_user ? '/onboarding' : '/')
       }
@@ -146,7 +146,8 @@ Issued At: ${issuedAt}`
       const { token, profile, is_new_user } = result
       
       // Store token and profile
-      localStorage.setItem('token', token)
+      localStorage.setItem('plm_token', token)
+      localStorage.setItem('plm_profile_id', profile.id)
       localStorage.setItem('profile', JSON.stringify(profile))
       if (profile && profile.id) {
         localStorage.setItem('plm_profile_id', profile.id)
